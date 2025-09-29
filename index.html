@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault - Trading Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #1a1a2e 100%);
+            color: #e0e6ed;
+           scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00d4ff, #90e0ef);
+            background-clip: text;
+
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e0e6ed;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 120px 0 50px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00d4ff, #90e0ef, #ffffff);
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #b0b8c1;
+        }
+
+        /* Home Page Styles */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #00d4ff, #0077b6);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+            background: transparent;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        /* Trading Page Styles */
+        .trading-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trading-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-display {
+            font-size: 2rem;
+            color: #00d4ff;
+            margin: 1rem 0;
+        }
+
+        /* Portfolio Styles */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .crypto-name {
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        /* News Styles */
+        
+
+        .news-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .news-date {
+            color: #b0b8c1;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e0e6ed;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e6ed;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">CryptoVault</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a href="#" onclick="showPage('trading')" class="nav-link">Trading</a></li>
+                <li><a href="#" onclick="showPage('portfolio')" class="nav-link">Portfolio</a></li>
+                <li><a href="#" onclick="showPage('news')" class="nav-link">News</a></li>
+                <li><a href="#" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <div class="page-header">
+                    <h1 class="page-title">Welcome to CryptoVault</h1>
+                    <p class="page-subtitle">Your gateway to the future of digital finance</p>
+                </div>
+                <p>Trade, invest, and manage your cryptocurrency portfolio with our advanced platform. Join millions of
+                    users who trust CryptoVault for their crypto needs.</p>
+                <a href="#" onclick="showPage('trading')" class="cta-button">Start Trading Now</a>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🔒 Secure Trading</h3>
+                    <p>Advanced security measures including 2FA, cold storage, and encrypted transactions to keep your
+                        assets safe.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Real-time Analytics</h3>
+                    <p>Access comprehensive charts, market data, and trading indicators to make informed decisions.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Low Fees</h3>
+                    <p>Competitive trading fees starting from 0.1% with volume-based discounts for active traders.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trading Page -->
+    <div id="trading" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Trading Dashboard</h1>
+                <p class="page-subtitle">Real-time cryptocurrency trading platform</p>
+            </div>
+
+            <div class="trading-dashboard">
+                <div class="trading-card">
+                    <h3>Bitcoin (BTC)</h3>
+                    <div class="price-display">$45,250.00</div>
+                    <p>24h Change: <span style="color: #00ff88;">+2.45%</span></p>
+                    <p>Volume: $2.8B</p>
+                </div>
+
+                <div class="trading-card">
+                    <h3>Ethereum (ETH)</h3>
+                    <div class="price-display">$3,120.50</div>
+                    <p>24h Change: <span style="color: #ff4757;">-1.23%</span></p>
+                    <p>Volume: $1.2B</p>
+                </div>
+
+                <div class="trading-card">
+                    <h3>Quick Buy/Sell</h3>
+                    <p>Select cryptocurrency and amount to execute instant trades</p>
+                    <div style="margin-top: 1rem;">
+                        <button class="cta-button" >Buy</button>
+                        <button class="cta-button">Sell</button>
+                    </div>
+                </div>
+
+                <div class="trading-card">
+                    <h3>Market Overview</h3>
+                    <p>Total Market Cap: $2.1T</p>
+                    <p>24h Volume: $89.2B</p>
+                    <p>Active Cryptocurrencies: 2,419</p>
+                    <p>Markets: 9,876</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Portfolio Page -->
+    <div id="portfolio" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">My Portfolio</h1>
+                <p class="page-subtitle">Track your cryptocurrency investments</p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h3>Total Portfolio Value</h3>
+                <div class="price-display">$12,845.67</div>
+                <p>24h Change: <span style="color: #00ff88;">+$456.23 (+3.69%)</span></p>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="crypto-name">Bitcoin (BTC)</div>
+                    <p>Holdings: 0.25 BTC</p>
+                    <p>Value: $11,312.50</p>
+                    <p>Change: <span style="color: #00ff88;">+2.45%</span></p>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="crypto-name">Ethereum (ETH)</div>
+                    <p>Holdings: 2.1 ETH</p>
+                    <p>Value: $6,553.05</p>
+                    <p>Change: <span style="color: #ff4757;">-1.23%</span></p>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="crypto-name">Cardano (ADA)</div>
+                    <p>Holdings: 1,000 ADA</p>
+                    <p>Value: $480.00</p>
+                    <p>Change: <span style="color: #00ff88;">+5.67%</span></p>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="crypto-name">Solana (SOL)</div>
+                    <p>Holdings: 15 SOL</p>
+                    <p>Value: $1,275.00</p>
+                    <p>Change: <span style="color: #00ff88;">+8.21%</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Page -->
+    <div id="news" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Crypto News</h1>
+                <p class="page-subtitle">Stay updated with the latest cryptocurrency news</p>
+            </div>
+
+            <div class="news-list">
+                <div class="news-item">
+                    <h3>Bitcoin Reaches New All-Time High</h3>
+                    <div class="news-date">September 28, 2025</div>
+                    <p>Bitcoin has surged to unprecedented levels, breaking through the $45,000 resistance level amid
+                        increased institutional adoption and regulatory clarity.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Ethereum 2.0 Staking Rewards Increase</h3>
+                    <div class="news-date">September 27, 2025</div>
+                    <p>The Ethereum network has seen a significant increase in staking participation, leading to
+                        improved network security and attractive rewards for validators.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>Major Bank Announces Crypto Trading Services</h3>
+                    <div class="news-date">September 26, 2025</div>
+                    <p>A leading financial institution has announced plans to offer cryptocurrency trading services to
+                        its retail customers, marking another step toward mainstream adoption.</p>
+                </div>
+
+                <div class="news-item">
+                    <h3>DeFi Protocol Launches New Yield Farming Program</h3>
+                    <div class="news-date">September 25, 2025</div>
+                    <p>A popular decentralized finance protocol has introduced innovative yield farming opportunities
+                        with competitive APY rates for liquidity providers.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Contact Us</h1>
+                <p class="page-subtitle">Get in touch with our support team</p>
+            </div>
+
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message"  required></textarea>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="cta-button">Send Message</button>
+                </div>
+            </form>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3>Other Ways to Reach Us</h3>
+                <p>📧 support@cryptovault.com</p>
+                <p>📞 1-800-CRYPTO-1</p>
+                <p>💬 Live chat available 24/7</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 CryptoVault. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+
+
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
